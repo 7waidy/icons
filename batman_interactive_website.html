@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surprise for My Dark Knight Girl</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#07060a;
+  --bg2:#0f1115;
+  --accent:#ffd84d;
+  --muted:#a7b0c0;
+}
+body{
+  margin:0;
+  font-family:"Montserrat", sans-serif;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:#e6eef8;
+  overflow-x:hidden;
+  overflow-y:hidden;
+}
+section{
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+section.active{
+  display:flex;
+}
+h1{color:var(--accent);font-size:36px;text-shadow:0 0 15px rgba(255,216,70,0.5);}
+h2{color:var(--accent);font-size:28px;margin:10px 0;text-shadow:0 0 10px rgba(255,216,70,0.4);}
+p{color:#e6eef8;font-size:16px;margin:5px 0;}
+button{
+  padding:10px 20px;
+  margin:10px;
+  border-radius:10px;
+  border:1px solid var(--accent);
+  background:transparent;
+  color:var(--accent);
+  font-size:16px;
+  cursor:pointer;
+  position:relative;
+}
+button:active{transform:scale(0.95);}
+.bat{
+  position:absolute;
+  width:30px;
+  opacity:0.4;
+  animation:fly 10s linear infinite;
+}
+@keyframes fly{
+  0%{transform:translateX(-50px);}
+  100%{transform:translateX(110vw) translateY(100vh);}
+}
+.sparkle{
+  position:absolute;
+  width:4px;height:4px;
+  background:var(--accent);
+  border-radius:50%;
+  opacity:0.5;
+  animation:twinkle 2s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+.typewriter p{
+  display:inline-block;
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:0.15em solid var(--accent);
+  animation: typing 4s steps(50,end), blink .75s step-end infinite;
+  font-size:18px;
+}
+@keyframes typing{from{width:0} to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+/* No button hover move handled by JS */
+</style>
+</head>
+<body>
+
+<!-- Mini Bats -->
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Bat_silhouette.svg" class="bat" style="top:10%;left:5%;animation-delay:0s;">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Bat_silhouette.svg" class="bat" style="top:20%;left:60%;animation-delay:2s;">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/22/Bat_silhouette.svg" class="bat" style="top:50%;left:30%;animation-delay:4s;">
+
+<!-- Sparkles -->
+<div class="sparkle" style="top:15%;left:25%;animation-delay:0s;"></div>
+<div class="sparkle" style="top:45%;left:65%;animation-delay:1s;"></div>
+<div class="sparkle" style="top:70%;left:40%;animation-delay:2s;"></div>
+
+<!-- Landing Page -->
+<section id="landing" class="active">
+  <h1>Hi babyyy</h1>
+  <h2>I made you a surprise</h2>
+  <p style="font-size:14px;">Do you wanna see it?</p>
+  <div>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</section>
+
+<!-- Love Letter Page -->
+<section id="letter">
+  <h1>Love Letter</h1>
+  <div class="typewriter"><p>Hey you… This whole website is something I made because you deserve something special. You make my days feel brighter, even when your world feels heavy. I love how soft your heart is, how real you are, and how you don’t pretend. I feel lucky I get to talk to you. Lucky I get to care about you. Tonight, I want you to feel loved. So keep exploring — I made this universe just for you.</p></div>
+  <button onclick="nextPage('music')">Next</button>
+</section>
+
+<!-- Music & Hidden Message Page -->
+<section id="music">
+  <h1>A Song for You</h1>
+  <p>Play this while reading the rest</p>
+  <iframe width="80%" height="180" src="https://www.youtube.com/embed/2N1TJP1cxmo" frameborder="0" allowfullscreen></iframe>
+  <div>
+    <button onclick="document.getElementById('secret').style.display='block'">Reveal Hidden Message</button>
+    <p id="secret" style="display:none;color:var(--accent);margin-top:10px;">If you opened this, it means you care — and that alone tells me more than you think. You matter to me more than I can explain.</p>
+  </div>
+  <button onclick="nextPage('things')">Next</button>
+</section>
+
+<!-- 10 Things / Wishes / Dreams Page -->
+<section id="things">
+  <h1>10 Things I Like About You</h1>
+  <ul>
+    <li>The way you talk when you're comfortable.</li>
+    <li>Your softness — even when life isn’t soft to you.</li>
+    <li>Your voice.</li>
+    <li>Your kindness, even when you're tired.</li>
+    <li>Your humor.</li>
+    <li>Your cute texting style.</li>
+    <li>You stand out without trying.</li>
+    <li>Your thoughts — the way your mind works.</li>
+    <li>Your patience with me.</li>
+    <li>The way you make me want to be better.</li>
+  </ul>
+  <h1>10 Wishes I Have for You</h1>
+  <ul>
+    <li>I wish you feel peace inside.</li>
+    <li>I wish your birthday brings joy.</li>
+    <li>I wish you see yourself how I see you.</li>
+    <li>I wish you never feel alone.</li>
+    <li>I wish you always feel supported.</li>
+    <li>I wish all your dreams come true.</li>
+    <li>I wish your days become lighter.</li>
+    <li>I wish happiness follows you everywhere.</li>
+    <li>I wish comfort surrounds you.</li>
+    <li>I wish I make you smile more.</li>
+  </ul>
+  <h1>10 Dreams I Want to Share With You</h1>
+  <ul>
+    <li>Watching a Batman movie together.</li>
+    <li>Late-night talks without feeling tired.</li>
+    <li>Sharing a sunset.</li>
+    <li>Taking a picture together one day.</li>
+    <li>A day where you feel safe with me.</li>
+    <li>Celebrating your birthday every year.</li>
+    <li>Hearing you laugh in person.</li>
+    <li>Going on a small adventure.</li>
+    <li>Moments that stay with us forever.</li>
+    <li>Building something real with you.</li>
+  </ul>
+  <button onclick="nextPage('quotes')">Next</button>
+</section>
+
+<!-- Quotes Page -->
+<section id="quotes">
+  <h1>Quotes</h1>
+  <p>“In a world that can be dark… you're the one light I always notice.”</p>
+  <p>“You don’t need a cape to be special — you already are.”</p>
+  <p>“Even Gotham would look softer with you in it.”</p>
+</section>
+
+<script>
+// Landing page buttons
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+yesBtn.onclick = () => { nextPage('letter'); }
+noBtn.onclick = () => { moveNoButton(); }
+
+function nextPage(pageId){
+  document.querySelector('section.active').classList.remove('active');
+  document.getElementById(pageId).classList.add('active');
+}
+
+// No button random movement
+function moveNoButton(){
+  const x = Math.random() * 70 + 10;
+  const y = Math.random() * 50 + 20;
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + '%';
+  noBtn.style.top = y + '%';
+}
+</script>
+
+</body>
+</html>
